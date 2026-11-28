@@ -175,12 +175,13 @@
     display:flex; align-items:center; justify-content:center;
   }
   .has-cap .car-btn{ top:calc(50% - 20px); }
-  @supports (width:1cqw){ .car-btn, .has-cap .car-btn{ top:33.3333cqw; } }
+  @supports (width:1cqw){ .car-btn, .has-cap .car-btn{ top:var(--car-half, 33.3333cqw); } }
   .car-btn:hover{ border-color:var(--ink); }
   .car-btn:disabled{ opacity:0.35; cursor:default; }
   .car-btn.prev{ left:10px; }
   .car-btn.next{ right:10px; }
   .car-foot{ display:flex; justify-content:space-between; gap:12px; padding-top:10px; font-size:12.5px; color:var(--ink-faint); }
+  .car-count{ white-space:nowrap; }
   @media (max-width:640px){ .car-btn{ width:34px; height:34px; font-size:19px; } }
   .work-item h3.two-line{ max-width:none; }
   .carousel[data-zoom] .car-track{ cursor:zoom-in; }
@@ -428,6 +429,35 @@
     <div class="section-head">
       <div class="eyebrow">Selected work</div>
       <h2>Projects</h2>
+    </div>
+
+    <div class="work-item" id="proj-feni-wealth">
+      <div class="kicker">Flood exposure &middot; Feni, Bangladesh</div>
+      <h3 class="two-line">Poverty and flood exposure in the 2024 Feni flash flood: <br>evidence from satellite radar and wealth maps</h3>
+      <p>In August 2024 an extreme flash flood kept Feni and neighbouring districts under water for weeks. Reports counted how many people were affected, not who they were. This project asks: were poorer people flooded more often, and for longer?</p>
+      <p>Flood extent and duration mapped from 16 Sentinel-1 radar images (21 Aug&ndash;5 Oct 2024) by change detection in Google Earth Engine. Combined with the Meta Relative Wealth Index (2.4 km grid) and WorldPop population for 12.9 million people; exposure by wealth quintile, concentration index and regressions (terrain, land cover, district) run in Python (Google Colab).</p>
+      <p>1.78 million people (13.8%) lived in flooded areas. The poorest fifth were 2.8 times as exposed as the richest (18.3% vs 6.6%); an independent UNOSAT flood map reproduced the gap (19.2% vs 6.7%). Once flooded, rich and poor stayed under water equally long (~23 days). Terrain and land cover explained about half the gap &mdash; exposure was shaped mainly by where poorer households live.</p>
+      <p class="status-note">Limitations: radar misses water under dense vegetation and in built-up areas, so exposure is a lower bound; duration limited by 2&ndash;5-day image gaps; wealth index is modelled (~2021); living in a flooded area is not the same as damage.</p>
+
+      <h4 class="sub-h">Maps &amp; validation</h4>
+      <div class="carousel has-cap" style="--car-ratio:4/3;--car-half:37.5cqw" data-zoom role="region" aria-roledescription="carousel" aria-label="Poverty and flood exposure in Feni: maps and validation">
+        <div class="car-stage">
+          <div class="car-track" tabindex="0"><div class="car-rail">
+            <figure class="car-slide"><img src="images/feni-wealth-01-study-area.png" alt="Study area: Feni, Cumilla, Noakhali and Lakshmipur districts and Mirsharai upazila."><figcaption>Study area: Feni, Cumilla, Noakhali and Lakshmipur districts and Mirsharai upazila.</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-02-flood-duration.png" alt="Approximate days flooded (1&ndash;40), mapped from Sentinel-1 radar, 21 Aug&ndash;5 Oct 2024."><figcaption>Approximate days flooded (1&ndash;40), mapped from Sentinel-1 radar, 21 Aug&ndash;5 Oct 2024.</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-03-wealth-map.png" alt="Meta Relative Wealth Index (~2.4 km grid) in quintiles, from the poorest 20% to the richest 20%."><figcaption>Meta Relative Wealth Index (~2.4 km grid) in quintiles, from the poorest 20% to the richest 20%.</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-04-exposure-quintiles.png" alt="Share of people in flooded areas by wealth quintile: 18.3% of the poorest fifth vs 6.6% of the richest."><figcaption>Share of people in flooded areas by wealth quintile: 18.3% of the poorest fifth vs 6.6% of the richest.</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-05-exposure-panels.png" alt="Flood exposure by wealth: share flooded (left), average days flooded among flooded people (centre) and concentration curve (right)."><figcaption>Flood exposure by wealth: share flooded (left), average days flooded among flooded people (centre) and concentration curve (right).</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-06-unosat-check.png" alt="Independent check: exposure by wealth quintile from this study&rsquo;s Sentinel-1 map and the UNOSAT flood map (19.2% vs 6.7% in the poorest and richest fifths)."><figcaption>Independent check: exposure by wealth quintile from this study&rsquo;s Sentinel-1 map and the UNOSAT flood map (19.2% vs 6.7% in the poorest and richest fifths).</figcaption></figure>
+            <figure class="car-slide"><img src="images/feni-wealth-07-workflow.png" alt="Workflow: input data, processing in Google Earth Engine and analysis in Python (Google Colab)."><figcaption>Workflow: input data, processing in Google Earth Engine and analysis in Python (Google Colab).</figcaption></figure>
+          </div></div>
+          <button type="button" class="car-btn prev" aria-label="Previous slide">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next slide">&#8250;</button>
+        </div>
+        <div class="car-foot"><span class="car-count" aria-live="polite">1 / 7</span><span>Swipe or use the arrows &middot; click an image to enlarge</span></div>
+      </div>
+
+      <div class="tools"><span>Google Earth Engine</span><span>Sentinel-1</span><span>Python</span><span>Google Colab</span><span>QGIS</span><span>Relative Wealth Index</span><span>WorldPop</span><span>UNOSAT validation</span><span>Concentration index</span></div>
     </div>
 
     <div class="work-item" id="proj-feni-roads">
